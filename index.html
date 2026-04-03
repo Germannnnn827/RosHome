@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ростелеком Дом | Умный дом</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="database.js"></script>
+</head>
+
+<body>
+
+<div id="app">
+    
+    <div id="landingPage">
+        <div class="navbar">
+            <div class="logo-area" onclick="goToDevicesPanel()">
+                <img class="logo-img" src="https://static.tildacdn.com/tild3438-3739-4436-b964-623532633233/__2026-04-02_111435_.png" alt="Ростелеком">
+                <div class="logo-text">Ros<span>Home</span><small>вернуться к списку устройств</small></div>
+            </div>
+            <div class="auth-buttons" id="landingAuthButtons">
+                <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">
+                    <img src="https://static.tildacdn.com/tild3062-3832-4361-a637-363439316339/97199.png" alt="Переключить тему" class="theme-icon">
+                </button>
+                <button class="btn-outline" onclick="openAuthModal('login')">Вход</button>
+                <button class="btn-primary" onclick="openAuthModal('register')">Регистрация</button>
+            </div>
+            <div id="landingUserInfo" class="user-info hidden">
+                <button class="theme-toggle-btn" onclick="toggleTheme()">
+                    <img src="https://static.tildacdn.com/tild3062-3832-4361-a637-363439316339/97199.png" alt="Переключить тему" class="theme-icon">
+                </button>
+                <span class="user-name" id="landingUserName"></span>
+                <span id="landingTariffBadge" class="tariff-badge">Базовый</span>
+                <button class="logout-btn" onclick="logout()">Выйти</button>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero">
+                <div class="hero-text">
+                    <div class="badge">🔐 Официальный сервис Ростелеком</div>
+                    <h1>Умный <span class="orange">дом</span><br><span class="purple">всегда</span> <span>готов</span></h1>
+                    <p>Одна кнопка — полная проверка дома. Утюг, дверь, свет — всё под контролем.</p>
+                    <button class="btn-primary" onclick="startManagingHome()">Начать управлять домом</button>
+                </div>
+                <div class="hero-graphic">
+                    <div class="preview-icons">
+                        <div class="preview-icon"><span>🔌</span><div>Утюг</div></div>
+                        <div class="preview-icon"><span>🚪</span><div>Дверь</div></div>
+                        <div class="preview-icon"><span>📡</span><div>Wi-Fi</div></div>
+                        <div class="preview-icon"><span>💡</span><div>Свет</div></div>
+                    </div>
+                    <p style="color: var(--text-gray); margin-top: 16px;">✨ Нажми «Что я забыл?» и будь спокоен</p>
+                </div>
+            </div>
+
+           
+            <div class="pricing" id="tariffsContainer">
+                <div class="tariff-card" data-tariff="free" onclick="selectTariffFromLanding('free')">
+                    <h2>Базовый</h2>
+                    <div class="tariff-price">0 ₽<span>/мес</span></div>
+                    <ul class="tariff-features">
+                        <li>До 5 устройств</li>
+                        <li>До 3 простых сценариев</li>
+                        <li class="disabled">Адаптивные сценарии</li>
+                        <li class="disabled">Автоуборка</li>
+                        <li class="disabled">ИИ-безопасность</li>
+                        <li class="disabled">Энергосбережение</li>
+                    </ul>
+                    <button class="btn-outline btn-sm">Выбрать</button>
+                </div>
+
+                <div class="tariff-card popular" data-tariff="smart" onclick="selectTariffFromLanding('smart')">
+                    <div class="popular-tag">Популярный</div>
+                    <h2>Умный</h2>
+                    <div class="tariff-price">199 ₽<span>/мес</span></div>
+                    <ul class="tariff-features">
+                        <li>До 20 устройств</li>
+                        <li>Безлимит простых сценариев</li>
+                        <li>До 5 адаптивных сценариев</li>
+                        <li>Автоуборка (нет дома 30 мин)</li>
+                        <li>ИИ-фильтрация уведомлений</li>
+                        <li class="disabled">Энергосбережение</li>
+                    </ul>
+                    <button class="btn-primary btn-sm">Выбрать за 199 ₽</button>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Проверка за секунду</h3>
+                    <p>Нажми кнопку — узнай, что забыл выключить перед выходом</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Исправь одной кнопкой</h3>
+                    <p>Выключи забытые приборы прямо из отчета</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎬</div>
+                    <h3>Свои сценарии</h3>
+                    <p>Создавай сценарии: утром включай кофеварку и свет</p>
+                </div>
+            </div>
+        </div>
+        <footer class="container">
+            <p>© 2026 ПАО «Ростелеком». Сервис «Ростелеком Дом» — проверь, ничего не забыл?</p>
+        </footer>
+    </div>
+
+    
+    <div id="dashboardPage" class="hidden">
+        <div class="navbar">
+            <div class="logo-area">
+                <img class="logo-img" src="https://static.tildacdn.com/tild3438-3739-4436-b964-623532633233/__2026-04-02_111435_.png" alt="Ростелеком">
+                <div class="logo-text">Ros<span>Home</span><small>умный дом для семьи</small></div>
+                <button class="btn-outline btn-sm" onclick="goToLanding()">На главную</button>
+            </div>
+            <div class="nav-links">
+                <a onclick="showSection('devices')">Устройства</a>
+                <a onclick="showSection('scenario')">Сценарии</a>
+                <a onclick="showSection('profile')">Профиль</a>
+                <button class="theme-toggle-btn" id="themeToggleBtnDashboard" onclick="toggleTheme()">
+                    <img src="https://static.tildacdn.com/tild3062-3832-4361-a637-363439316339/97199.png" alt="Переключить тему" class="theme-icon">
+                </button>
+                <div class="user-info">
+                    <span class="user-name" id="userNameDisplay"></span>
+                    <span id="tariffBadge" class="tariff-badge">Базовый</span>
+                    <button class="logout-btn" onclick="logout()">Выйти</button>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+
+            <div id="devicesSection">
+                <div class="dashboard">
+                    <div class="welcome-header">
+                        <div>
+                            <h1 id="greetingText">Добро пожаловать!</h1>
+                            <p class="welcome-subtitle">Управляйте умным домом в одном месте</p>
+                        </div>
+                        <div>
+                            <span class="welcome-meta">Устройства: <span id="deviceCount">0</span>/<span id="deviceLimit">5</span></span>
+                        </div>
+                    </div>
+
+                    <button class="check-btn" onclick="checkBeforeExit()">
+                         Что я забыл выключить? 
+                    </button>
+
+                    <div id="checkResult" class="check-result hidden"></div>
+
+                    <div class="device-grid" id="devicesGrid"></div>
+
+                    <div class="add-device-main-btn" onclick="openAddDevicePanel()">
+                        <div style="font-size: 2rem;">+</div>
+                        <div style="font-weight: 500;">Добавить устройство</div>
+                        <div style="font-size: 0.8rem; color: var(--text-gray);">Лампа, дверь, розетка, колонка...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="scenarioSection" class="hidden">
+                <div class="dashboard">
+                    <div class="welcome-header">
+                        <h2>Мои сценарии</h2>
+                        <button class="btn-primary-purple btn-sm" onclick="openAddScenarioPanel()">+ Создать сценарий</button>
+                    </div>
+                    <div id="smartScenariosBlock" style="margin-bottom: 24px;"></div>
+                    <div id="customScenariosList" class="device-grid"></div>
+                    
+                    <div class="add-scenario-main-btn" onclick="openAddScenarioPanel()">
+                        <div style="font-size: 2rem;">✨</div>
+                        <div style="font-weight: 500;">Создать свой сценарий</div>
+                        <div style="font-size: 0.8rem; color: var(--text-gray);">Объедините устройства и задайте время</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="profileSection" class="hidden profile-section">
+                <div class="dashboard">
+                    <h2>Мой профиль</h2>
+                    <div class="profile-card">
+                        <p><strong>👤 Имя:</strong> <span id="profileName"></span></p>
+                        <p><strong>📧 Email:</strong> <span id="profileEmail"></span></p>
+                        <p><strong>📊 Тариф:</strong> <span id="profileTariff"></span></p>
+                        <button class="btn-primary-purple" style="margin-top: 16px;" onclick="openTariffChangeModal()">Сменить тариф</button>
+                        <button class="btn-outline" style="margin-top: 16px; margin-left: 12px;" onclick="deleteAllDevices()">Удалить все устройства</button>
+                        <button class="btn-outline-purple" style="margin-top: 16px; margin-left: 12px;" onclick="deleteAllScenarios()">Удалить все сценарии</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="overlay" class="overlay" onclick="closeAllPanels()"></div>
+<div id="addDevicePanel" class="slide-panel">
+    <div class="slide-panel-header">
+        <span>➕ Добавить устройство</span>
+        <button class="slide-panel-close" onclick="closeAddDevicePanel()">✕</button>
+    </div>
+    <div class="devices-list-panel" id="devicesListPanel"></div>
+</div>
+
+
+<div id="addScenarioPanel" class="slide-panel">
+    <div class="slide-panel-header">
+        <span>✨ Создать сценарий</span>
+        <button class="slide-panel-close" onclick="closeAddScenarioPanel()">✕</button>
+    </div>
+    <div class="scenario-form" style="display: block; padding: 20px 24px;">
+        <input type="text" id="scenarioName" class="scenario-form-input" placeholder="Название сценария (например: Утро)">
+        <input type="time" id="scenarioTime" class="time-input" placeholder="Время (например: 09:00)">
+        <h4 style="margin: 16px 0 8px;">Выберите устройства:</h4>
+        <div id="scenarioDevicesList" class="devices-list-panel" style="padding: 0; margin-bottom: 20px;"></div>
+        <button class="btn-primary-purple" style="width: 100%;" onclick="createScenario()">Сохранить сценарий</button>
+    </div>
+</div>
+
+<script>
+    
+    const tariffLimits = {
+        free: { maxDevices: 5, maxSimpleScenarios: 3, hasAdaptive: false, hasAutoClean: false, hasAI: false, name: "Базовый" },
+        smart: { maxDevices: 20, maxSimpleScenarios: 999, hasAdaptive: true, hasAutoClean: true, hasAI: true, name: "Умный" }
+    };
+
+    
+    const availableDevices = [
+        { name: "Лампа", icon: "💡", critical: false },
+        { name: "Дверь", icon: "🚪", critical: true },
+        { name: "Роутер", icon: "📡", critical: false },
+        { name: "Колонка", icon: "🔊", critical: false },
+        { name: "RGB лента", icon: "🌈", critical: false },
+        { name: "Телевизор", icon: "📺", critical: false },
+        { name: "Розетка", icon: "🔌", critical: false },
+        { name: "Робот-пылесос", icon: "🤖", critical: false },
+        { name: "Кондиционер", icon: "❄️", critical: false },
+        { name: "Шторы", icon: "🪟", critical: false },
+        { name: "Утюг", icon: "🔌", critical: true },
+        { name: "Чайник", icon: "🫖", critical: false }
+    ];
+
+    
+    let currentUser = null;
+    let scenarios = { quiet: false, check: false };
+    let selectedDevicesForScenario = [];
+
+    
+    function getUserStorageKey(userId) {
+        return `roshome:user:${userId}`;
+    }
+
+    function normalizeUserData(user) {
+        if (!user) return null;
+        const normalized = { ...user };
+        if (!normalized.tariff) normalized.tariff = 'free';
+        if (!Array.isArray(normalized.devices)) normalized.devices = [];
+        if (!Array.isArray(normalized.customScenarios)) normalized.customScenarios = [];
+        if (!normalized.autoScenarios || typeof normalized.autoScenarios !== 'object') {
+            normalized.autoScenarios = { quiet: false, check: false };
+        }
+        return normalized;
+    }
+
+    function loadUserDataFromStorage(userId) {
+        const saved = localStorage.getItem(getUserStorageKey(userId));
+        if (!saved) return null;
+        try {
+            return normalizeUserData(JSON.parse(saved));
+        } catch (e) {
+            console.error('Ошибка чтения данных пользователя:', e);
+            return null;
+        }
+    }
+
+    function saveAllData() {
+        if (currentUser) {
+            currentUser.autoScenarios = { ...scenarios };
+            localStorage.setItem(getUserStorageKey(currentUser.id), JSON.stringify(currentUser));
+            localStorage.setItem('currentUserId', currentUser.id);
+        } else {
+            localStorage.removeItem('currentUserId');
+        }
+        updateLandingUI();
+    }
+
+    async function loadAllData() {
+        let currentAuthUser = null;
+        if (typeof getCurrentUser === 'function') {
+            currentAuthUser = await getCurrentUser();
+        }
+
+        if (currentAuthUser) {
+            await handleAuthSuccess(currentAuthUser);
+        } else {
+            currentUser = null;
+            scenarios = { quiet: false, check: false };
+        }
+        updateLandingUI();
+    }
+
+    async function handleAuthSuccess(authUser) {
+        if (!authUser) return;
+        const storedUser = loadUserDataFromStorage(authUser.id);
+        const legacyUsersRaw = localStorage.getItem('users');
+        let legacyUserFromList = null;
+        if (legacyUsersRaw) {
+            try {
+                const parsedUsers = JSON.parse(legacyUsersRaw);
+                if (Array.isArray(parsedUsers)) {
+                    legacyUserFromList = parsedUsers.find(u => u?.id === authUser.id || u?.email === authUser.email) || null;
+                }
+            } catch (e) {
+                console.warn('Некорректный legacy users');
+            }
+        }
+        const legacyScenariosRaw = localStorage.getItem('scenarios');
+        let legacyScenarios = { quiet: false, check: false };
+        if (legacyScenariosRaw) {
+            try {
+                const parsedScenarios = JSON.parse(legacyScenariosRaw);
+                if (parsedScenarios && typeof parsedScenarios === 'object') {
+                    legacyScenarios = { ...legacyScenarios, ...parsedScenarios };
+                }
+            } catch (e) {
+                console.warn('Некорректный legacy scenarios');
+            }
+        }
+        const legacyCurrentUserRaw = localStorage.getItem('currentUser');
+        let legacyCurrentUser = null;
+        if (legacyCurrentUserRaw) {
+            try {
+                const parsed = JSON.parse(legacyCurrentUserRaw);
+                if (parsed && parsed.email === authUser.email) {
+                    legacyCurrentUser = parsed;
+                }
+            } catch (e) {
+                console.warn('Некорректный legacy currentUser');
+            }
+        }
+
+        currentUser = normalizeUserData(storedUser || legacyCurrentUser || legacyUserFromList || {
+            id: authUser.id,
+            name: authUser.user_metadata?.name || authUser.email?.split('@')[0] || 'Пользователь',
+            email: authUser.email,
+            tariff: 'free',
+            devices: [],
+            customScenarios: [],
+            autoScenarios: { quiet: false, check: false }
+        });
+
+        currentUser.id = authUser.id;
+        currentUser.email = authUser.email;
+        if (!currentUser.name) {
+            currentUser.name = authUser.user_metadata?.name || authUser.email?.split('@')[0] || 'Пользователь';
+        }
+        scenarios = { ...legacyScenarios, ...(currentUser.autoScenarios || { quiet: false, check: false }) };
+
+        saveAllData();
+        showDashboard();
+        updateTariffSelection();
+    }
+
+    function handleLogoutSuccess() {
+        currentUser = null;
+        scenarios = { quiet: false, check: false };
+        saveAllData();
+        goToLanding();
+    }
+
+    window.handleAuthSuccess = handleAuthSuccess;
+    window.handleLogoutSuccess = handleLogoutSuccess;
+
+    function updateLandingUI() {
+        const authButtons = document.getElementById('landingAuthButtons');
+        const userInfo = document.getElementById('landingUserInfo');
+        
+        if (currentUser) {
+            authButtons.classList.add('hidden');
+            userInfo.classList.remove('hidden');
+            document.getElementById('landingUserName').innerText = currentUser.name;
+            document.getElementById('landingTariffBadge').innerText = tariffLimits[currentUser.tariff || 'free'].name;
+        } else {
+            authButtons.classList.remove('hidden');
+            userInfo.classList.add('hidden');
+        }
+    }
+
+    
+    function selectTariffFromLanding(tariff) {
+        if (!currentUser) {
+            openAuthModal('login');
+            return;
+        }
+        
+        showModal({
+            title: "Смена тарифа",
+            message: `Вы уверены, что хотите перейти на тариф "${tariffLimits[tariff].name}"?`,
+            showCancel: true,
+            onConfirm: () => {
+                currentUser.tariff = tariff;
+                saveAllData();
+                updateDashboardUI();
+                updateLandingUI();
+                showModal({
+                    title: "Тариф изменен",
+                    message: `Вы перешли на тариф "${tariffLimits[tariff].name}"`,
+                    confirmText: "OK",
+                    showCancel: false
+                });
+                updateTariffSelection();
+            }
+        });
+    }
+    
+    function changeTariffFromProfile(tariff) {
+        showModal({
+            title: "Смена тарифа",
+            message: `Вы уверены, что хотите перейти на тариф "${tariffLimits[tariff].name}"?`,
+            showCancel: true,
+            onConfirm: () => {
+                currentUser.tariff = tariff;
+                saveAllData();
+                updateDashboardUI();
+                updateLandingUI();
+                showModal({
+                    title: "Тариф изменен",
+                    message: `Вы перешли на тариф "${tariffLimits[tariff].name}"`,
+                    confirmText: "OK",
+                    showCancel: false
+                });
+                showSection('profile');
+            }
+        });
+    }
+    
+    function openTariffChangeModal() {
+        let modal = document.createElement('div');
+        modal.id = 'tariffModal';
+        modal.className = 'custom-modal';
+        modal.innerHTML = `
+            <div class="modal-window">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h3>Выберите тариф</h3>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button class="btn-outline" onclick="changeTariffFromProfile('free')">Базовый (0 ₽/мес)</button>
+                    <button class="btn-primary" onclick="changeTariffFromProfile('smart')">Умный (199 ₽/мес)</button>
+                </div>
+                <button class="btn-outline-purple" style="margin-top: 20px; width: 100%;" onclick="closeTariffModal()">Отмена</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        modal.style.display = 'flex';
+    }
+    
+    function closeTariffModal() {
+        let modal = document.getElementById('tariffModal');
+        if(modal) modal.remove();
+    }
+
+    function updateTariffSelection() {
+        if (!currentUser) return;
+        const tariffCards = document.querySelectorAll('.tariff-card');
+        tariffCards.forEach(card => {
+            const tariffValue = card.getAttribute('data-tariff');
+            if (tariffValue === currentUser.tariff) {
+                card.classList.add('selected');
+            } else {
+                card.classList.remove('selected');
+            }
+        });
+    }
+
+    
+    function openAddScenarioPanel() {
+        if (!currentUser) {
+            openAuthModal('login');
+            return;
+        }
+        
+        if (!currentUser.devices || currentUser.devices.length === 0) {
+            showModal({ 
+                title: "Нет устройств", 
+                message: "Сначала добавьте устройства в разделе 'Устройства'", 
+                confirmText: "OK", 
+                showCancel: false 
+            });
+            return;
+        }
+        
+        const tariff = tariffLimits[currentUser.tariff];
+        const currentScenariosCount = (currentUser.customScenarios || []).length;
+        
+        if (currentScenariosCount >= tariff.maxSimpleScenarios) {
+            showModal({ 
+                title: "Лимит сценариев", 
+                message: `У вас достигнут лимит в ${tariff.maxSimpleScenarios} сценариев. Обновите тариф для создания новых.`, 
+                confirmText: "OK", 
+                showCancel: false 
+            });
+            return;
+        }
+        
+        selectedDevicesForScenario = [];
+        let panel = document.getElementById('addScenarioPanel');
+        let overlay = document.getElementById('overlay');
+        
+        let container = document.getElementById('scenarioDevicesList');
+        container.innerHTML = '';
+        
+        currentUser.devices.forEach(device => {
+            let option = document.createElement('div');
+            option.className = 'device-option';
+            option.setAttribute('data-device-id', device.id);
+            option.innerHTML = `
+                <div style="font-size: 1.5rem;">${device.icon}</div>
+                <div style="font-weight: 500;">${device.name}</div>
+            `;
+            option.onclick = () => toggleDeviceForScenario(device, option);
+            container.appendChild(option);
+        });
+        
+        panel.classList.add('open');
+        overlay.classList.add('show');
+    }
+    
+    function toggleDeviceForScenario(device, element) {
+        const index = selectedDevicesForScenario.findIndex(d => d.id === device.id);
+        if (index === -1) {
+            selectedDevicesForScenario.push(device);
+            element.classList.add('selected');
+        } else {
+            selectedDevicesForScenario.splice(index, 1);
+            element.classList.remove('selected');
+        }
+    }
+    
+    function createScenario() {
+        const name = document.getElementById('scenarioName').value.trim();
+        const time = document.getElementById('scenarioTime').value;
+        
+        if (!name) {
+            showModal({ title: "Ошибка", message: "Введите название сценария", confirmText: "OK", showCancel: false });
+            return;
+        }
+        
+        if (!time) {
+            showModal({ title: "Ошибка", message: "Выберите время", confirmText: "OK", showCancel: false });
+            return;
+        }
+        
+        if (selectedDevicesForScenario.length === 0) {
+            showModal({ title: "Ошибка", message: "Выберите хотя бы одно устройство", confirmText: "OK", showCancel: false });
+            return;
+        }
+        
+        const newScenario = {
+            id: Date.now().toString(),
+            name: name,
+            time: time,
+            devices: selectedDevicesForScenario.map(d => ({ id: d.id, name: d.name, icon: d.icon }))
+        };
+        
+        if (!currentUser.customScenarios) currentUser.customScenarios = [];
+        currentUser.customScenarios.push(newScenario);
+        saveAllData();
+        
+        closeAddScenarioPanel();
+        renderCustomScenarios();
+        showModal({ title: "Сценарий создан", message: `Сценарий "${name}" будет выполняться в ${time}`, confirmText: "Отлично", showCancel: false });
+        
+        document.getElementById('scenarioName').value = '';
+        document.getElementById('scenarioTime').value = '';
+        selectedDevicesForScenario = [];
+    }
+    
+    function deleteScenario(scenarioId) {
+        showModal({
+            title: "Удалить сценарий",
+            message: "Вы уверены, что хотите удалить этот сценарий?",
+            showCancel: true,
+            onConfirm: () => {
+                currentUser.customScenarios = currentUser.customScenarios.filter(s => s.id !== scenarioId);
+                saveAllData();
+                renderCustomScenarios();
+            }
+        });
+    }
+    
+    function renderCustomScenarios() {
+        const container = document.getElementById('customScenariosList');
+        if (!container) return;
+        
+        if (!currentUser.customScenarios || currentUser.customScenarios.length === 0) {
+            container.innerHTML = `
+                <div class="dashboard-glass-panel dashboard-glass-panel--spacious" style="grid-column: 1/-1; text-align: center;">
+                    <div style="font-size: 3rem;">✨</div>
+                    <h3 style="margin: 16px 0;">У вас пока нет сценариев</h3>
+                    <p class="dashboard-glass-panel__muted">Создайте свой первый сценарий</p>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = '';
+        currentUser.customScenarios.forEach(scenario => {
+            const card = document.createElement('div');
+            card.className = 'scenario-card';
+            card.innerHTML = `
+                <div class="scenario-header">
+                    <div class="scenario-name">${scenario.name}</div>
+                    <div class="scenario-time">⏰ ${scenario.time}</div>
+                </div>
+                <div class="scenario-devices">
+                    ${scenario.devices.map(d => `<span class="scenario-device-tag">${d.icon} ${d.name}</span>`).join('')}
+                </div>
+                <div class="scenario-actions">
+                    <button class="btn-primary btn-sm" onclick="runScenario('${scenario.id}')">▶ Выполнить сейчас</button>
+                    <button class="btn-outline-purple btn-sm" onclick="deleteScenario('${scenario.id}')">🗑 Удалить</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+    
+    function runScenario(scenarioId) {
+        const scenario = currentUser.customScenarios.find(s => s.id === scenarioId);
+        if (scenario) {
+            scenario.devices.forEach(device => {
+                const realDevice = currentUser.devices.find(d => d.id === device.id);
+                if (realDevice) {
+                    realDevice.status = true;
+                }
+            });
+            renderDevices();
+            saveAllData();
+            showModal({ title: "Сценарий выполнен", message: `Сценарий "${scenario.name}" выполнен!`, confirmText: "Отлично", showCancel: false });
+        }
+    }
+    
+    function deleteAllScenarios() {
+        if (!currentUser.customScenarios || currentUser.customScenarios.length === 0) {
+            showModal({ title: "Информация", message: "У вас нет сценариев", confirmText: "OK", showCancel: false });
+            return;
+        }
+        showModal({
+            title: "Удалить все сценарии",
+            message: `Вы уверены, что хотите удалить все ${currentUser.customScenarios.length} сценариев?`,
+            showCancel: true,
+            onConfirm: () => {
+                currentUser.customScenarios = [];
+                saveAllData();
+                renderCustomScenarios();
+                showModal({ title: "Готово", message: "Все сценарии удалены", confirmText: "OK", showCancel: false });
+            }
+        });
+    }
+
+    
+    function showDashboard() {
+        document.getElementById('landingPage').classList.add('hidden');
+        document.getElementById('dashboardPage').classList.remove('hidden');
+        
+        if(!currentUser.devices) currentUser.devices = [];
+        if(!currentUser.customScenarios) currentUser.customScenarios = [];
+        
+        updateDashboardUI();
+        showSection('devices');
+    }
+
+    function goToLanding() {
+        document.getElementById('landingPage').classList.remove('hidden');
+        document.getElementById('dashboardPage').classList.add('hidden');
+        updateTariffSelection();
+        updateLandingUI();
+    }
+
+    function goToDevicesPanel() {
+        if (currentUser) {
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('dashboardPage').classList.remove('hidden');
+            showSection('devices');
+            updateDashboardUI();
+        } else {
+            openAuthModal('login');
+        }
+    }
+
+    function startManagingHome() {
+        if (currentUser) {
+            goToDevicesPanel();
+            return;
+        }
+        openAuthModal('register');
+    }
+
+    function updateDashboardUI() {
+        const tariff = currentUser.tariff || 'free';
+        document.getElementById('userNameDisplay').innerText = currentUser.name;
+        document.getElementById('greetingText').innerHTML = `Привет, ${currentUser.name}! 👋`;
+        document.getElementById('profileName').innerText = currentUser.name;
+        document.getElementById('profileEmail').innerText = currentUser.email;
+        document.getElementById('profileTariff').innerText = tariffLimits[tariff].name;
+        document.getElementById('tariffBadge').innerText = tariffLimits[tariff].name;
+        
+        const limit = tariffLimits[tariff].maxDevices;
+        document.getElementById('deviceCount').innerText = currentUser.devices.length;
+        document.getElementById('deviceLimit').innerText = limit;
+        
+        renderDevices();
+        updateScenarioUI();
+        renderSmartScenarios();
+        renderCustomScenarios();
+        saveAllData();
+    }
+
+    function renderSmartScenarios() {
+        const container = document.getElementById('smartScenariosBlock');
+        if(!container) return;
+        const tariff = tariffLimits[currentUser.tariff];
+        
+        if(tariff.hasAutoClean || tariff.hasAI) {
+            let html = '<h3 style="margin-bottom: 16px;">🤖 Умные сценарии (доступны в тарифе "Умный")</h3><div class="device-grid">';
+            if(tariff.hasAutoClean) {
+                html += `<div class="device-card" style="cursor:default;"><div class="device-icon">🤖</div><div class="device-name">Автоуборка</div><div class="device-status status-on">Активен</div><p style="font-size:0.8rem;">Пылесос включается, когда никого нет 30 мин</p></div>`;
+            }
+            if(tariff.hasAI) {
+                html += `<div class="device-card" style="cursor:default;"><div class="device-icon">🛡️</div><div class="device-name">Умная безопасность</div><div class="device-status status-on">Активен</div><p style="font-size:0.8rem;">Фильтрация ложных срабатываний</p></div>`;
+            }
+            html += `</div>`;
+            container.innerHTML = html;
+        } else {
+            container.innerHTML = `<div class="dashboard-glass-panel">
+                🔓 Умные сценарии доступны в тарифе <strong>"Умный"</strong><br>
+                <button class="btn-outline-purple btn-sm" style="margin-top: 12px;" onclick="goToLanding()">Перейти к тарифам</button>
+            </div>`;
+        }
+    }
+
+    function renderDevices() {
+        let grid = document.getElementById('devicesGrid');
+        if(!grid) return;
+        grid.innerHTML = '';
+        
+        if(!currentUser.devices || currentUser.devices.length === 0) {
+            grid.innerHTML = `
+                <div class="empty-devices-message" style="grid-column: 1/-1;">
+                    <div style="font-size: 3rem;">🏠</div>
+                    <h3 style="margin: 16px 0;">У вас пока нет устройств</h3>
+                    <p class="dashboard-glass-panel__muted">Нажмите кнопку "Добавить устройство"</p>
+                </div>
+            `;
+            return;
+        }
+        
+        currentUser.devices.forEach((device, index) => {
+            let card = document.createElement('div');
+            card.className = 'device-card';
+            card.onclick = () => toggleDevice(device);
+            card.innerHTML = `
+                <div class="device-icon">${device.icon}</div>
+                <div class="device-name">${device.name}</div>
+                <div class="device-status ${device.status ? 'status-on' : 'status-off'}">
+                    ${device.status ? '✅ Включено' : '⭕ Выключено'}
+                </div>
+                <button class="btn-outline" style="margin-top: 12px; padding: 6px 16px; font-size: 0.8rem;" onclick="event.stopPropagation(); removeDevice('${device.id}')">Удалить</button>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function openAddDevicePanel() {
+        if (!currentUser) {
+            openAuthModal('login');
+            return;
+        }
+        
+        const tariff = tariffLimits[currentUser.tariff];
+        if(currentUser.devices.length >= tariff.maxDevices) {
+            showModal({ title: "Лимит устройств", message: `У вас достигнут лимит в ${tariff.maxDevices} устройств. Обновите тариф для добавления новых.`, confirmText: "OK", showCancel: false });
+            return;
+        }
+        
+        let panel = document.getElementById('addDevicePanel');
+        let overlay = document.getElementById('overlay');
+        
+        let container = document.getElementById('devicesListPanel');
+        container.innerHTML = '';
+        
+        availableDevices.forEach(device => {
+            let alreadyExists = currentUser.devices.some(d => d.name === device.name);
+            let option = document.createElement('div');
+            option.className = 'device-option' + (alreadyExists ? ' disabled' : '');
+            option.innerHTML = `
+                <div style="font-size: 1.5rem;">${device.icon}</div>
+                <div style="font-weight: 500;">${device.name}</div>
+            `;
+            if(!alreadyExists) {
+                option.onclick = () => addDeviceFromPanel(device);
+            }
+            container.appendChild(option);
+        });
+        
+        panel.classList.add('open');
+        overlay.classList.add('show');
+    }
+
+    function closeAddDevicePanel() {
+        document.getElementById('addDevicePanel').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+    }
+    
+    function closeAddScenarioPanel() {
+        document.getElementById('addScenarioPanel').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+        selectedDevicesForScenario = [];
+    }
+    
+    function closeAllPanels() {
+        closeAddDevicePanel();
+        closeAddScenarioPanel();
+    }
+
+    function addDeviceFromPanel(device) {
+        const tariff = tariffLimits[currentUser.tariff];
+        if(currentUser.devices.length >= tariff.maxDevices) {
+            showModal({ title: "Лимит устройств", message: `У вас достигнут лимит в ${tariff.maxDevices} устройств.`, confirmText: "OK", showCancel: false });
+            closeAddDevicePanel();
+            return;
+        }
+        
+        let alreadyExists = currentUser.devices.some(d => d.name === device.name);
+        if(alreadyExists) {
+            showModal({ title: "Внимание", message: `Устройство "${device.name}" уже добавлено`, confirmText: "OK", showCancel: false });
+            return;
+        }
+        
+        let newDevice = {
+            id: Date.now().toString(),
+            name: device.name,
+            icon: device.icon,
+            status: false,
+            critical: device.critical
+        };
+        
+        currentUser.devices.push(newDevice);
+        renderDevices();
+        closeAddDevicePanel();
+        updateDashboardUI();
+        showModal({ title: "Устройство добавлено", message: `${device.name} теперь в вашем умном доме!`, confirmText: "Отлично", showCancel: false });
+    }
+
+    function toggleDevice(device) {
+        showModal({
+            title: `Подтверждение`,
+            message: `Вы уверены, что хотите ${device.status ? 'выключить' : 'включить'} "${device.name}"?`,
+            showCancel: true,
+            onConfirm: () => {
+                device.status = !device.status;
+                renderDevices();
+                document.getElementById('checkResult').classList.add('hidden');
+                saveAllData();
+            }
+        });
+    }
+
+    function removeDevice(deviceId) {
+        let device = currentUser.devices.find(d => d.id === deviceId);
+        if(!device) return;
+        showModal({
+            title: "Удалить устройство",
+            message: `Удалить "${device.name}" из вашего умного дома?`,
+            showCancel: true,
+            onConfirm: () => {
+                currentUser.devices = currentUser.devices.filter(d => d.id !== deviceId);
+                renderDevices();
+                updateDashboardUI();
+                showModal({ title: "Готово", message: "Устройство удалено", confirmText: "OK", showCancel: false });
+            }
+        });
+    }
+
+    function deleteAllDevices() {
+        if(!currentUser.devices || currentUser.devices.length === 0) {
+            showModal({ title: "Информация", message: "У вас и так нет устройств", confirmText: "OK", showCancel: false });
+            return;
+        }
+        showModal({
+            title: "Удалить все устройства",
+            message: `Вы уверены, что хотите удалить все ${currentUser.devices.length} устройств?`,
+            showCancel: true,
+            onConfirm: () => {
+                currentUser.devices = [];
+                renderDevices();
+                updateDashboardUI();
+                showModal({ title: "Готово", message: "Все устройства удалены", confirmText: "OK", showCancel: false });
+            }
+        });
+    }
+
+    function checkBeforeExit() {
+        let turnedOn = currentUser.devices.filter(d => d.status === true);
+        let resultDiv = document.getElementById('checkResult');
+        
+        if(turnedOn.length === 0) {
+            resultDiv.innerHTML = `<div class="all-good">🎉 Всё отлично! Все устройства выключены. Можно выходить.</div>`;
+        } else {
+            let listHtml = '<ul class="forgotten-list">';
+            turnedOn.forEach(device => {
+                listHtml += `
+                    <li class="forgotten-item">
+                        <div>
+                            <span style="font-size: 1.5rem;">${device.icon}</span>
+                            <span style="margin-left: 8px;">${device.name}</span>
+                        </div>
+                        <button class="fix-btn" onclick="fixDevice('${device.id}')">Выключить</button>
+                    </li>
+                `;
+            });
+            listHtml += '</ul>';
+            resultDiv.innerHTML = `
+                <div class="result-header result-warning">⚠️ Включенные устройства:</div>
+                ${listHtml}
+                <div style="margin-top: 16px; font-size: 0.9rem; color: #64748B;">Нажмите "Выключить" чтобы исправить</div>
+            `;
+        }
+        resultDiv.classList.remove('hidden');
+    }
+
+    function fixDevice(deviceId) {
+        let device = currentUser.devices.find(d => d.id === deviceId);
+        if(device) {
+            device.status = false;
+            renderDevices();
+            checkBeforeExit();
+            saveAllData();
+        }
+    }
+
+    function toggleScenario(scene) {
+        if (!currentUser) return;
+        
+        let newState = !scenarios[scene];
+        let action = newState ? "включить" : "выключить";
+        showModal({
+            title: "Автосценарий",
+            message: `Вы уверены, что хотите ${action} сценарий "${scene === 'quiet' ? 'Вечерняя тишина' : 'Проверка перед выходом'}"?`,
+            showCancel: true,
+            onConfirm: () => {
+                scenarios[scene] = newState;
+                updateScenarioUI();
+                saveAllData();
+            }
+        });
+    }
+
+    function updateScenarioUI() {
+        let quietEl = document.getElementById('scenarioQuietStatus');
+        let checkEl = document.getElementById('scenarioCheckStatus');
+        if(quietEl) {
+            quietEl.innerText = scenarios.quiet ? "Включен" : "Выключен";
+            quietEl.className = `device-status ${scenarios.quiet ? 'status-on' : 'status-off'}`;
+        }
+        if(checkEl) {
+            checkEl.innerText = scenarios.check ? "Включен" : "Выключен";
+            checkEl.className = `device-status ${scenarios.check ? 'status-on' : 'status-off'}`;
+        }
+    }
+
+    function showSection(section) {
+        document.getElementById('devicesSection').classList.add('hidden');
+        document.getElementById('scenarioSection').classList.add('hidden');
+        document.getElementById('profileSection').classList.add('hidden');
+        if(section === 'devices') {
+            document.getElementById('devicesSection').classList.remove('hidden');
+            renderDevices();
+        }
+        if(section === 'scenario') {
+            document.getElementById('scenarioSection').classList.remove('hidden');
+            renderCustomScenarios();
+        }
+        if(section === 'profile') document.getElementById('profileSection').classList.remove('hidden');
+    }
+
+    function showModal(options) {
+        let existingModal = document.getElementById('customModal');
+        if(existingModal) existingModal.remove();
+
+        let modal = document.createElement('div');
+        modal.id = 'customModal';
+        modal.className = 'custom-modal';
+        modal.innerHTML = `
+            <div class="modal-window">
+                <div class="modal-title" style="font-size: 1.5rem; font-weight: 600; margin-bottom: 16px;">${options.title || 'Подтверждение'}</div>
+                <div style="margin-bottom: 24px;">${options.message || ''}</div>
+                <div style="display: flex; gap: 12px; justify-content: center;">
+                    ${options.showCancel ? `<button class="btn-outline" id="modalCancel">${options.cancelText || 'Отмена'}</button>` : ''}
+                    <button class="btn-primary" id="modalConfirm">${options.confirmText || 'Да'}</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        modal.style.display = 'flex';
+
+        document.getElementById('modalConfirm').onclick = () => {
+            modal.remove();
+            if(options.onConfirm) options.onConfirm();
+        };
+        if(options.showCancel) {
+            document.getElementById('modalCancel').onclick = () => modal.remove();
+        }
+    }
+
+    
+    function toggleTheme() {
+        const body = document.body;
+        const currentTheme = body.classList.contains('dark-theme') ? 'dark' : 'light';
+        
+        if (currentTheme === 'light') {
+            body.classList.add('dark-theme');
+            body.classList.remove('light-theme');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            body.classList.add('light-theme');
+            body.classList.remove('dark-theme');
+            localStorage.setItem('theme', 'light');
+        }
+        
+        
+        updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+        const body = document.body;
+        const isDarkTheme = body.classList.contains('dark-theme');
+        
+        const themeIcons = document.querySelectorAll('.theme-icon');
+        themeIcons.forEach(icon => {
+            if (isDarkTheme) {
+                icon.src = 'https://static.tildacdn.com/tild3062-3832-4361-a637-363439316339/97199.png';
+            } else {
+                icon.src = 'https://static.tildacdn.com/tild3062-3832-4361-a637-363439316339/97199.png';
+            }
+        });
+
+        // Обновление логотипов в зависимости от темы
+        const logoImages = document.querySelectorAll('.logo-img');
+        logoImages.forEach(logo => {
+            if (isDarkTheme) {
+                logo.src = 'https://static.tildacdn.com/tild3537-3031-4761-b664-323761396464/Frame_22_1.png';
+            } else {
+                logo.src = 'https://static.tildacdn.com/tild3438-3739-4436-b964-623532633233/__2026-04-02_111435_.png';
+            }
+        });
+    }
+
+    function loadTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        const body = document.body;
+        
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-theme');
+            body.classList.remove('light-theme');
+        } else {
+            body.classList.add('light-theme');
+            body.classList.remove('dark-theme');
+        }
+        
+        updateThemeIcon();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadTheme();
+        loadAllData();
+    });
+</script>
+</body>
+</html>
